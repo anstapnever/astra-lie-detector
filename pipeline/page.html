@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:DV;src:url(DejaVuSans.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#fff;font-family:Arial,sans-serif}
+.hook{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 26px;font:400 36px Arial;white-space:nowrap;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hook b{font-weight:700;background:#111;color:#fff;padding:2px 14px 4px;margin-right:8px;border-radius:3px;font-size:40px}
+pre{font-family:Consolas,monospace}
+.bar{position:absolute;left:30px;top:100px;right:0;height:48px;border-bottom:1px solid #e0e0e0;font:22px Arial;color:#333;padding:10px 0}
+.in{position:absolute;left:30px;font:18px Consolas;color:#303f9f}.out{position:absolute;font:18px Consolas;color:#d84315}
+.code{position:absolute;left:150px;right:40px;background:#f7f7f7;border:1px solid #cfcfcf;border-radius:2px;padding:10px 14px;font:20px Consolas;color:#111;height:46px;white-space:pre}
+.code.run{border-left:5px solid #42a5f5}
+.st{color:#ba2121}.kw{color:#008000;font-weight:bold}
+#cur{display:inline-block;width:2px;height:22px;background:#111;vertical-align:-4px}
+#vid{position:absolute;left:150px;top:222px;width:880px;height:495px;background:#000}
+#cap{position:absolute;left:150px;width:880px;top:640px;text-align:center}
+#cap span{display:inline-block;background:rgba(0,0,0,.82);color:#fff;font:700 30px Arial;padding:4px 12px;max-width:860px}
+#cap i{font-style:normal;color:#aaa;margin-right:10px}
+#stats{position:absolute;left:1060px;top:222px;font-size:20px;line-height:1.45;color:#111}
+.red{color:#d00}.grn{color:#0a8a2a}.gry{color:#888}
+#bar{position:absolute;left:1060px;top:516px;width:820px;display:flex;align-items:center;gap:14px;font:22px Arial;color:#111}
+#bar .tr{flex:1;height:38px;background:#eee;border:1px solid #ccc;position:relative}#bar .fl{position:absolute;left:0;top:0;bottom:0}
+#big{position:absolute;left:1060px;top:568px;font-size:62px;line-height:1.1;color:#111;white-space:pre}
+#note{position:absolute;left:1060px;top:652px;font-size:22px;white-space:pre}
+#warn{position:absolute;left:150px;top:794px;width:1730px;font:15px Arial;padding:4px 10px!important;color:#a00;background:#fdecea;border:1px solid #f5c2c0;padding:8px 10px}
+canvas{position:absolute;top:830px;border:1px solid #eee}
+#sum{position:absolute;left:150px;top:222px;right:40px;bottom:20px;display:none}
+.row{display:flex;align-items:center;height:118px;border-bottom:1px solid #eee;font:28px Consolas;color:#111}
+.row img{width:176px;height:99px;object-fit:cover;margin-right:26px;border:1px solid #ccc}
+.row .c{width:930px}.row .v{width:200px;font-weight:bold}.row .p{width:200px;text-align:right}
+</style></head><body>
+<div class="hook" id="hook"></div>
+<div class="bar"><b style="color:#f37726">jupyter</b> &nbsp; <span id="nbfile"></span> <span id="nbck" style="font-size:15px;color:#888"></span><span id="kern" style="float:right;margin-right:30px;font-size:15px;color:#888"></span></div>
+<div class="in" id="in1" style="top:172px">In [*]:</div><div class="code" id="code" style="top:164px"></div>
+<div id="frag">
+ <img id="vid">
+ <div id="cap"></div>
+ <pre id="stats"></pre>
+ <div class="out" id="outl" style="top:420px;left:1060px">Out[12]:</div>
+ <pre id="verd" style="position:absolute;left:1060px;top:450px;font-size:26px;color:#111"></pre>
+ <div id="bar"><span style="width:170px;text-align:right">Lie probability</span><div class="tr"><div class="fl"></div></div></div>
+ <pre id="big"></pre>
+ <pre id="note"></pre>
+ <div class="in" id="in2" style="top:748px">In [ ]:</div><div class="code" style="top:740px">res.plot_live([<span class="st">"spectrogram"</span>, <span class="st">"polygraph"</span>, <span class="st">"mesh3d"</span>, <span class="st">"words"</span>])</div>
+ <canvas id="p1" width="422" height="232" style="left:150px"></canvas>
+ <canvas id="p2" width="422" height="232" style="left:586px"></canvas>
+ <canvas id="p3" width="422" height="232" style="left:1022px"></canvas>
+ <canvas id="p4" width="422" height="232" style="left:1458px"></canvas>
+ <div id="warn"></div>
+</div>
+<div id="sum"></div>
+<script src="meta.js"></script><script>
+const $ = id => document.getElementById(id);
+const M = window.META;
+$('hook').innerHTML = `<b>${M.hook.model.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</b> ` + M.hook.text.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+{ const hk=$('hook'); let fs=36; while (hk.offsetWidth>1500 && fs>22){ fs-=1; hk.style.fontSize=fs+'px'; hk.querySelector('b').style.fontSize=(fs+4)+'px'; } }
+$('nbfile').textContent = M.notebook.file; $('nbck').innerHTML = '&nbsp; ' + (M.notebook.checkpoint||'');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function hl(code){ // light python highlighting
+  return esc(code).replace(/("[^"]*"?)/g,'<span class="st">$1</span>').replace(/\bTrue\b/g,'<span class="kw">True</span>');
+}
+function plot(cv, title, xmax, ymin, ymax, ticksY, series, color, extra){
+  const g = cv.getContext('2d'); const W = cv.width, H = cv.height;
+  g.clearRect(0,0,W,H); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+  const L=58,R=W-14,T=28,B=H-38;
+  const X=x=>L+(R-L)*x/xmax, Y=y=>B-(B-T)*(y-ymin)/(ymax-ymin);
+  g.font='14px DV'; g.fillStyle='#000'; g.textAlign='center'; g.fillText(title,(L+R)/2,18);
+  if(extra) extra(g,X,Y,L,R,T,B);
+  g.strokeStyle='rgba(176,176,176,.45)'; g.lineWidth=1;
+  for(const y of ticksY){g.beginPath();g.moveTo(L,Y(y));g.lineTo(R,Y(y));g.stroke()}
+  const xt=[]; for(let x=0;x<=xmax+1e-6;x+=xmax>8?2:1) xt.push(x);
+  for(const x of xt){g.beginPath();g.moveTo(X(x),T);g.lineTo(X(x),B);g.stroke()}
+  g.strokeStyle='#000'; g.lineWidth=1; g.strokeRect(L,T,R-L,B-T);
+  g.font='12px DV'; g.textAlign='right'; g.textBaseline='middle';
+  for(const y of ticksY){g.beginPath();g.moveTo(L-4,Y(y));g.lineTo(L,Y(y));g.stroke();g.fillText(String(y),L-7,Y(y))}
+  g.textAlign='center'; g.textBaseline='top';
+  for(const x of xt){g.beginPath();g.moveTo(X(x),B);g.lineTo(X(x),B+4);g.stroke();g.fillText(String(x),X(x),B+7)}
+  g.fillText('t (s)',(L+R)/2,B+21);
+  g.save(); g.beginPath(); g.rect(L,T,R-L,B-T); g.clip();
+  g.strokeStyle=color; g.lineWidth=1.6; g.beginPath(); let pen=false, last=-9;
+  for(const [x,y] of series){ if(x-last>0.15) pen=false; if(!pen){g.moveTo(X(x),Y(y));pen=true}else g.lineTo(X(x),Y(y)); last=x }
+  g.stroke(); g.restore();
+}
+function render(S){
+  $('code').innerHTML = hl(S.code) + (S.typing ? '<span id="cur"></span>' : '');
+  const running = S.mode==='blank' || (S.mode==='frag' && !S.lock) || (S.mode==='summary' && S.u<0.3);
+  $('code').className = 'code' + (running?' run':'');
+  $('in1').textContent = running ? 'In [*]:' : `In [${S.cell}]:`;
+  $('kern').innerHTML = esc(M.notebook.kernel) + (running ? ' <span style="color:#555">● busy</span>' : ' ○ idle');
+  $('frag').style.display = S.mode==='frag' ? 'block' : 'none';
+  $('sum').style.display = S.mode==='summary' ? 'block' : 'none';
+  if (S.mode==='frag'){
+    $('vid').src = S.img;
+    $('cap').innerHTML = S.cap.length ? '<span>' + (S.cap[0][1]==='Q'?'<i>Q:</i>':'') + S.cap.map(w=>esc(w[0])).join(' ') + '</span>' : '';
+    $('stats').innerHTML = [`src: ${S.src} | face ok | 68 landmarks`].concat(S.stats).map(esc).join('\n')
+       .replace(/\[\[(.*?)\]\]/g,'<span class="red">$1</span>');
+    const p = S.p, ok = p!==null && p!==undefined;
+    const red = ok && p>=50;
+    $('outl').style.display = $('verd').style.display = S.lock ? 'block':'none';
+    $('outl').textContent = `Out[${S.cell}]:`;
+    $('verd').innerHTML = `Verdict(label=<span style="background:${S.label==='LIE'?'#d00':'#0a8a2a'};color:#fff;padding:0 6px">'${S.label}'</span>, p=<b>${(S.fp/100).toFixed(4)}</b>)`;
+    const fl = document.querySelector('#bar .fl'); fl.style.width = (ok?p:0)+'%'; fl.style.background = red?'#d9534f':'#5cb85c';
+    $('big').innerHTML = 'LIE PROBABILITY: ' + (ok ? `<b class="${red?'red':'grn'}">${p.toFixed(1)}%</b>` : '<span class="gry">--.-%</span>');
+    let note;
+    const ctr = M.counters[S.key];
+    if (ctr && S.dk!==null && S.dk!==undefined) note = `<span style="font-size:40px">"${esc(ctr.phrase)}" count: <b class="red">${S.dk>=ctr.final?esc(ctr.final_label||String(ctr.final)):S.dk}</b></span>`;
+    else if (S.lock) note = `<span class="${S.label==='LIE'?'red':'grn'}">&gt;&gt;&gt; ${esc(S.note||'')}</span>`;
+    else if (!ok) note = '<span class="gry">&gt;&gt;&gt; waiting for subject to answer...</span>';
+    else note = '<span class="gry">&gt;&gt;&gt; analyzing voice, gaze, micro-expressions...</span>';
+    $('note').innerHTML = note;
+    $('in2').textContent = S.lock ? `In [${S.cell+1}]:` : 'In [*]:';
+    $('warn').style.display = S.warn ? 'block':'none'; $('warn').textContent = S.warn||'';
+    renderLive(S);
+  }
+  if (S.mode==='summary'){
+    const rows = M.rows, step = M.row_step;
+    const n = Math.floor(S.u/step);
+    let h = `<div class="out" style="position:relative;left:-120px;top:4px">Out[${S.cell}]:</div>`;
+    rows.forEach((r,i)=>{ if(i<n) h += `<div class="row"><img src="${r[0]}"><span class="c">${esc(r[1])}</span><span class="v ${r[2]==='LIE'?'red':'grn'}">${r[2]}</span><span class="p">${r[3]}</span></div>`; });
+    M.verdict.forEach((v,j)=>{ if (n > rows.length+1+2*j) h += `<pre style="font-size:40px;line-height:1.35;${j===0?'margin-top:26px;':''}color:#111">${esc(v[0])} <b class="red">${esc(v[1])}</b></pre>`; });
+    $('sum').innerHTML = h;
+  }
+}
+window.render = render;
+</script><script src="live_data.js"></script><script src="live.js"></script></body></html>

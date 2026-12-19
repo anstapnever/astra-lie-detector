@@ -1,0 +1,132 @@
+{
+  "subject": {
+    "name": "Elizabeth Holmes",
+    "id": "holmes_e",
+    "voice_norm": [165, 255],
+    "voice_norm_label": "female avg 165-255"
+  },
+  "hook": {
+    "model": "GPT-6.3 Astra",
+    "text": "ran a lie detector on every Elizabeth Holmes interview"
+  },
+  "notebook": {
+    "file": "deception_eval_holmes.ipynb",
+    "kernel": "Python 3 (astra-internal)",
+    "checkpoint": "Last Checkpoint: 3 hours ago (unsaved changes)"
+  },
+  "fps": 30,
+
+  "videos": {
+    "1": {"url": "https://www.youtube.com/watch?v=MBs-oj7U-bo", "what": "WSJD Live, Oct 2015", "format": "136+234"},
+    "2": {"url": "https://www.youtube.com/watch?v=rGfaJZAdfNE", "what": "CNBC Mad Money, Oct 2015", "format": "bestvideo[height<=1080]+234-11"},
+    "3": {"url": "https://www.youtube.com/watch?v=PvznWSEKoEE", "what": "ABC Nightline, SEC deposition tapes"}
+  },
+
+  "fragments": [
+    {
+      "key": "F1", "t0": 0.0, "t1": 7.3, "cell": 12,
+      "code_file": "wsjd_live_2015.mp4", "src": "WSJD Live, Oct 2015",
+      "pieces": [{"t0": 0.0, "t1": 7.3, "video": 1, "src": 197.70, "freeze_head": 0.25}],
+      "audio": [{"t0": 0.0, "t1": 6.10, "video": 1, "src": 197.45, "speaker": "S"}],
+      "lock": 6.0, "label": "LIE", "p": 99.9, "p0": 8, "ramp": [0.0, 6.0],
+      "stats": [
+        "voice f0 ........ {f0}   [[(female avg 165-255)]]",
+        "blinks/min ...... 3        [[(normal 15-20)]]",
+        "micro expr ...... none found",
+        "turtleneck ...... steve_jobs_2007",
+        "contradicted by . SEC complaint, Mar 2018"
+      ],
+      "stats_all_at_once": true,
+      "note": "she is lying (contradicted by SEC complaint, 2018)",
+      "warn": "UserWarning: subject wearing turtleneck, confidence of neck micro-signals reduced",
+      "summary_quote": "\"never used commercially available lab equipment\""
+    },
+    {
+      "key": "F2", "t0": 8.3, "t1": 14.0, "cell": 13,
+      "code_file": "cnbc_mad_money_2015.mp4", "src": "CNBC Mad Money, Oct 2015",
+      "pieces": [{"t0": 8.3, "t1": 14.0, "video": 2, "src": 100.95}],
+      "audio": [{"t0": 8.3, "t1": 13.35, "video": 2, "src": 100.95, "speaker": "S"}],
+      "lock": 13.3, "label": "LIE", "p": 96.4, "p0": 11, "ramp": [8.3, 13.3],
+      "stats": [
+        "voice f0 ........ {f0}   [[(female avg 165-255)]]",
+        "blinks/min ...... 2        [[(normal 15-20)]]",
+        "claim type ...... prediction",
+        "turtleneck ...... steve_jobs_2007",
+        "outcome ......... Theranos dissolved, Sep 2018"
+      ],
+      "note": "she is lying (company shut down in 2018)",
+      "warn": "UserWarning: claim is a prediction, checked against outcome (Theranos dissolved, Sep 2018)",
+      "summary_quote": "\"...all of a sudden you change the world\""
+    },
+    {
+      "key": "F3", "t0": 15.0, "t1": 21.6, "cell": 14,
+      "code_file": "sec_deposition_jul_2017.mp4", "src": "SEC deposition, Jul 2017",
+      "pieces": [
+        {"t0": 15.0, "t1": 20.6, "video": 3, "src": 34.55},
+        {"t0": 20.6, "t1": 21.6, "video": 3, "src": 40.15, "freeze": true}
+      ],
+      "audio": [{"t0": 15.0, "t1": 20.55, "video": 3, "src": 34.55, "speaker": "S"}],
+      "lock": 20.6, "label": "LIE", "p": 97.2, "p0": 18, "ramp": [15.0, 20.55],
+      "stats": [
+        "voice f0 ........ {f0}   [[(female avg 165-255)]]",
+        "blinks/min ...... 4        [[(normal 15-20)]]",
+        "answers given ... 0",
+        "turtleneck ...... [[not detected (!)]]",
+        "under oath ...... yes"
+      ],
+      "note": null,
+      "warn": "UserWarning: \"I don't know\" rate exceeds model limits (600+ in full deposition)",
+      "counter": {"phrase": "I don't know", "video": 3, "src_times": [35.18, 37.12, 38.72, 39.98],
+                  "spin_at": 20.6, "spin_dur": 0.8, "final": 600, "final_label": "600+"},
+      "summary_quote": "\"I don't know\" (600+ times, under oath)"
+    },
+    {
+      "key": "F4", "t0": 22.6, "t1": 32.8, "cell": 15,
+      "code_file": "sec_deposition_aug_2017.mp4", "src": "SEC deposition, Aug 2017",
+      "pieces": [
+        {"t0": 22.6, "t1": 26.75, "video": 3, "src": 85.35},
+        {"t0": 26.75, "t1": 29.65, "video": 3, "src": 94.80},
+        {"t0": 29.65, "t1": 31.6, "video": 3, "src": 98.10},
+        {"t0": 31.6, "t1": 32.8, "video": 3, "src": 100.05, "freeze": true}
+      ],
+      "audio": [
+        {"t0": 22.6, "t1": 26.75, "video": 3, "src": 85.35, "speaker": "Q"},
+        {"t0": 26.75, "t1": 29.65, "video": 3, "src": 94.80, "speaker": "Q"},
+        {"t0": 29.65, "t1": 31.55, "video": 3, "src": 98.10, "speaker": "S", "gain": 1.6}
+      ],
+      "lock": 31.55, "label": "TRUTH", "p": 1.8, "p0": 55, "ramp": [29.7, 31.55],
+      "hold_breath": [29.3, 31.55],
+      "stats": [
+        "speaker ......... {spk}",
+        "claim source .... Fortune cover, Jun 2014",
+        "claim ........... 200+ tests, no syringe",
+        "turtleneck ...... [[not detected (!)]]",
+        "under oath ...... yes"
+      ],
+      "note": "she is telling the truth (first time today)",
+      "warn": "UserWarning: subject says her own published claim was false. unexpected.",
+      "summary_quote": "\"I don't think it is\" (her own Fortune claim)"
+    }
+  ],
+
+  "shots": [
+    {"video": 1, "src0": 197.69, "src1": 204.9, "eyeL": [663, 274], "eyeR": [729, 252], "mouth": [720, 370]},
+    {"video": 2, "src0": 100.93, "src1": 106.8, "eyeL": [857, 347], "eyeR": [997, 343], "mouth": [952, 487]},
+    {"video": 3, "src0": 34.53, "src1": 35.90, "eyeL": [673, 277], "eyeR": [747, 277], "mouth": [695, 369]},
+    {"video": 3, "src0": 35.90, "src1": 37.57, "eyeL": [666, 231], "eyeR": [772, 244], "mouth": [722, 362]},
+    {"video": 3, "src0": 37.57, "src1": 39.30, "eyeL": [636, 255], "eyeR": [738, 248], "mouth": [702, 386]},
+    {"video": 3, "src0": 39.30, "src1": 40.23, "eyeL": [590, 240], "eyeR": [785, 210], "mouth": [695, 480]},
+    {"video": 3, "src0": 85.35, "src1": 89.6, "eyeL": [303, 360], "eyeR": [340, 357], "mouth": [327, 383]},
+    {"video": 3, "src0": 94.79, "src1": 97.8, "eyeL": [292, 335], "eyeR": [345, 332], "mouth": [322, 372]},
+    {"video": 3, "src0": 98.06, "src1": 100.2, "eyeL": [287, 327], "eyeR": [337, 323], "mouth": [317, 367]}
+  ],
+
+  "summary": {
+    "t0": 33.8, "dur": 5.2, "cell": 20, "row_step": 0.3,
+    "thumbs": {"F1": 6.0, "F2": 13.33, "F3": 20.83, "F4": 31.17},
+    "verdict": [
+      ["jury verdict, Jan 2022 ...", "GUILTY of fraud"],
+      ["sentence, Nov 2022 .......", "11 years 3 months"]
+    ]
+  }
+}
